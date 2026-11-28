@@ -12,18 +12,39 @@ const label=p=>p.type==='Вход'?p.name:p.type+'·'+p.id;
 function make(type,x,y,links=[]){
  const id=next++;
  const p={id,type,x,y,links:type==='Вход'?[]:Array.from({length:type==='NOT'?1:2},(_,i)=>links[i]??null),bit:0};
- if(type==='Вход') p.name=inputNames.find(n=>!inputs().some(p=>p.name===n));
+ if(type==='Вход') p.name=inputNames.find(n=>!inputs().some(p=>p.name.toUpperCase()===n));
  parts.push(p); return p;
 }
-function example(){
+function applyFormula(){
+ let parsed;
+ try { parsed=parseFormula($('formula').value); }
+ catch(error){
+  $('formula').setAttribute('aria-invalid','true');
+  $('formulaMessage').textContent=error.message+' Ниже — предыдущий расчёт.';
+  return;
+ }
  parts=[];next=1;
- const a=make('Вход',70,40), b=make('Вход',70,159);
- a.bit=b.bit=1;
- const and=make('AND',310,97,[a.id,b.id]);
- target=make('NOT',540,97,[and.id]).id;
- reset();
+ for(const node of parsed.nodes){
+  const part=make(node.type,0,0,node.links);
+  if(node.name)part.name=node.name;
+ }
+ target=parsed.output;
+ clearSelection();arrange();
+ $('formula').removeAttribute('aria-invalid');
+ $('formulaMessage').textContent='Таблица и схема построены.';
 }
-function reset(){focusedGate=null;page=0;source=null;practice=false;checked=false;answers={};render()}
+function example(){$('formula').value='c ⊕ ¬a';applyFormula()}
+function clearSelection(){focusedGate=null;page=0;source=null;practice=false;checked=false;answers={}}
+function reset(){
+ clearSelection();render();
+ $('formula').value='';$('formula').removeAttribute('aria-invalid');
+ $('formulaMessage').textContent='Ручной режим. Ввод новой формулы заменит схему.';
+}
+$('formulaForm').onsubmit=e=>{e.preventDefault();applyFormula()};
+$('formula').oninput=()=>{
+ $('formula').removeAttribute('aria-invalid');
+ $('formulaMessage').textContent='Нажмите «Рассчитать», чтобы обновить таблицу и схему.';
+};
 function evaluate(bits){
  const values={},steps=[],visiting=new Set();
  function visit(id){

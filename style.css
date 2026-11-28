@@ -71,3 +71,14 @@ tr.selected {background:#ede9fc}
   .bar{flex-wrap:wrap;padding:10px 12px} .section-title{gap:6px}
   .tools{gap:8px}.lesson{padding:12px}.lesson select{display:block;margin-top:4px}
 }
+.formula-panel{padding:18px clamp(14px,2vw,26px)}
+.formula-panel label{font-size:19px;font-weight:700}
+.formula-row{display:flex;gap:10px;margin:8px 0}
+.formula-row input{flex:1;min-width:0;border:1px solid #bfbcd5;border-radius:9px;padding:10px 14px;font:20px var(--mono)}
+.formula-row button{background:var(--violet);color:white;padding-inline:18px;font-weight:600}
+.formula-panel details{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}
+.formula-panel summary{cursor:pointer;color:#4935a5;font-weight:600}
+.formula-panel details p,.formula-panel table{max-width:72ch}
+#formulaMessage{color:var(--muted)}#formula[aria-invalid=true]{border-color:#a33535}
+.results+.panel{margin-top:18px}
+@media(max-width:450px){.formula-row{flex-direction:column}.formula-row button{align-self:flex-start}}
