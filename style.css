@@ -1,0 +1,73 @@
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#162c2b;font:16px/1.45 'Inter',system-ui,sans-serif}header{background:#133936;color:#fff;padding:16px max(4vw,22px);display:flex;align-items:center;gap:24px}header strong{font-size:24px;letter-spacing:-1px}header i{font-style:normal;color:#b7ed88;margin-right:5px}header span{border-left:1px solid #71938d;padding-left:20px;color:#d1e1dc;font-size:14px}main{max-width:1320px;padding:24px 4vw 46px;margin:auto}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.055em;line-height:1.1;margin:4px 0 22px}.panel{border:1px solid #cdd8d3;border-radius:13px;overflow:hidden;background:white}.bar,.tools,.foot{display:flex;align-items:center;gap:12px;padding:12px 18px}.bar{justify-content:space-between;border-bottom:1px solid #dce3df;min-height:54px}.bar b{font-size:18px}.bar small{margin-left:12px;color:#536861}.tools{flex-wrap:wrap;background:#f9fbf9;font-size:14px;border-bottom:1px solid #dce3df}.tools label:last-child{margin-left:auto}button,select,input{font:inherit;color:inherit}button,select{border:1px solid #c5d3cd;border-radius:7px;background:white;padding:6px 10px;cursor:pointer}button:hover{background:#ebf5e9}#add,#practice{background:#174740;color:white}.scroll{overflow:auto}#board{width:100%;min-width:700px;height:272px;background-color:#f5f9f4;background-image:radial-gradient(#b9c9bb 1px,transparent 1px);background-size:16px 16px;position:relative}canvas,#nodes{position:absolute;inset:0}.node{position:absolute;min-width:104px;background:#fff;border:1px solid #819e93;border-radius:9px;padding:7px 12px;box-shadow:0 3px 0 #d9e2da}.node.output{border:2px solid #30745b}.node b{display:block;font:700 19px monospace}.node small{font-size:12px;color:#4d665c}.node button{font:14px monospace;padding:2px 5px}.node .remove{float:right;border:0;color:#6a776f}.port{position:absolute;border:2px solid #32634b;border-radius:50%;background:#d4efbd;padding:0!important;width:14px;height:14px;transform:translateY(-50%)}.port.out{right:-8px;top:50%}.port.in{left:-8px}.port.active{background:#fbc958}.foot{font-size:14px;color:#456456;border-top:1px solid #dce3df}.results{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:18px}#steps,#table{padding:14px 18px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:center;font:15px monospace}td,th{padding:7px;border-bottom:1px solid #e1e7e2}th{color:#537061}tr.selected{background:#e8f3db}td input{width:44px;text-align:center}.wrong{background:#ffe1d9}.right{background:#def3cd}.step{display:flex;justify-content:space-between;border-bottom:1px solid #dee6df;padding:10px 0}.step code,#signal{color:#285c45;font-weight:bold}@media(max-width:760px){.results{grid-template-columns:1fr}.tools label:last-child{margin-left:0}.bar small{display:none}main{padding:18px 10px}.bar{padding:10px}.tools{padding:10px}}
+
+.scroll{max-height:56vh;min-height:180px}.results{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.table-nav{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px;color:#385448;font-size:14px}.table-nav button:disabled{opacity:.4;cursor:default}#steps{max-height:490px;overflow:auto}#table th{white-space:nowrap}@media(max-width:760px){.results{grid-template-columns:minmax(0,1fr)}}
+header nav{display:flex;gap:12px;margin-left:auto}header nav a{color:white;text-decoration:none;padding:5px 9px;border-radius:6px}header a[aria-current]{background:#d7f0c4;color:#173d32}.theory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}.bar h2{font-size:19px;margin:0}.lesson{padding:15px 20px 20px}.lesson select{max-width:100%}.lesson h3{font-size:22px}.worked{margin-top:18px}.worked p,.worked li{max-width:76ch}.node.traced{outline:3px solid #aa521c}.trace-value{padding:1px 7px;color:#214e37}.lesson a,main>p a{color:#236943}@media(max-width:620px){header span{display:none}}
+
+/* Светлый стол лаборатории и контрастное монтажное поле. */
+:root {
+  --ink:#20263e;
+  --muted:#566178;
+  --violet:#5643bf;
+  --rule:#dce0ea;
+  --paper:#fff;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+body {color:var(--ink);background:#f3f4f9;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+header {padding:12px max(5vw,20px);background:#20253e;gap:22px}
+header strong {display:flex;align-items:center;gap:10px;font-size:26px;font-weight:750}
+.brand-chip {display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:#b9afff;color:#282243;font:700 32px/.8 var(--mono);box-shadow:inset 0 0 0 1px #d4ceff}
+header span {border-color:#555a76;color:#e0e2f1}
+header nav {gap:3px;padding:3px;background:#14192c;border-radius:12px}
+header nav a {padding:6px 15px;border-radius:9px;font-size:15px;color:#d8dbed}
+header a[aria-current] {background:#e6e1ff;color:#302565}
+main {max-width:1380px;padding:30px 5vw 48px}
+h1 {font-size:clamp(30px,3.7vw,53px);font-weight:750;letter-spacing:-.052em;margin:4px 0 23px}
+.panel {border-color:var(--rule);border-radius:17px;box-shadow:0 3px 12px #2924480a,0 1px 2px #29244808}
+.bar {border-color:var(--rule);padding:13px 19px;gap:8px}
+.section-title {display:inline-flex;align-items:center;gap:9px;vertical-align:middle}
+.section-title i {display:inline-grid;place-items:center;width:27px;height:27px;border-radius:8px;
+  background:#ede9ff;color:#5848aa;font:600 19px var(--mono)}
+.bar small,.table-nav,.tools,.foot {color:var(--muted)}
+button,select {border-color:#cdd1df;border-radius:8px;transition:background .14s,color .14s}
+button:hover {background:#f0edff}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid #aa78ee;outline-offset:2px}
+#add,#practice {background:var(--violet);border-color:var(--violet);color:white;font-weight:600}
+#add:hover,#practice:hover {background:#443597}
+.tools {background:#f9f9fc;border-color:var(--rule)}
+#board {background-color:#252c42;background-image:radial-gradient(#546279 1px,transparent 1.25px),
+  linear-gradient(135deg,#263149,#20253a);background-size:18px 18px,100% 100%}
+.node {min-width:116px;background:#353e57;border:1px solid #7785a1;color:#f3f4ff;
+  border-radius:11px;box-shadow:0 4px 9px #10142650;padding:8px 13px}
+.node small {color:#d2d9ec}.node b {font:700 21px var(--mono);letter-spacing:.025em}
+.node[data-kind="Вход"] {border-left:4px solid #8cdbd1}
+.node.output {border:2px solid #b3a2ff;background:#443d64}
+.node.traced {outline:3px solid #ffca72;outline-offset:3px}
+.node .remove {background:transparent;color:#c2cade}
+.node .remove:hover {background:#5b6379;color:white}
+.node .bit {color:#e8ebf5;border:1px solid #8993a8;background:#424a60;border-radius:20px;
+  min-width:34px;margin-top:3px}
+.node .bit.high {background:#a9e4db;color:#153d38;border-color:#a9e4db}
+.port {background:#c1ebe7;border-color:#477b7b}
+.port.active,.port:hover {background:#ffcf87;border-color:#8b6230}
+.foot {background:#f8f9fc;border-color:var(--rule)}
+.results {gap:18px}
+.table-nav {background:#fafafe}
+input[type=checkbox]{accent-color:var(--violet)}
+th {color:#535975;background:#f3f2f9}
+td,th {border-color:#e5e6ee;font-family:var(--mono)}
+tr.selected {background:#ede9fc}
+.trace-value {background:transparent;border-color:transparent;color:#3d327b;font-weight:600}
+.trace-value:hover {border-color:#b2a5ea}
+.step {border-color:var(--rule);align-items:center;font-family:var(--mono)}
+.step code,#signal {padding:3px 9px;border-radius:6px;background:#e7f5f0;color:#235e51}
+#signal:empty {display:none}
+.lesson h3 {margin:18px 0 12px;padding:18px 16px;border-radius:9px;background:#282d46;
+  color:#e5e0ff;font:600 clamp(18px,2vw,26px)/1.45 var(--mono);overflow-wrap:anywhere}
+.lesson a,main>p a {color:#4935a5}
+.worked .lesson {border-left:4px solid #b3a2ff}
+@media(max-width:760px){
+  main{padding:17px 10px 32px} header{gap:8px;padding:10px 13px}
+  .bar{flex-wrap:wrap;padding:10px 12px} .section-title{gap:6px}
+  .tools{gap:8px}.lesson{padding:12px}.lesson select{display:block;margin-top:4px}
+}
