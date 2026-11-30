@@ -54,3 +54,17 @@ function parseFormula(source) {
   if (index < tokens.length) throw Error('Лишний знак или пропущена операция перед «' + tokens[index] + '».');
   return {nodes, output};
 }
+
+// Сравниваем пары наборов, различающиеся ровно одним входом.
+function analyzeVariables(names, calculate) {
+  return names.map((name, position) => {
+    for (let mask = 0; mask < 2 ** names.length; mask++) {
+      if (mask & (1 << position)) continue;
+      const bits = Object.fromEntries(names.map((key, i) => [key, (mask >> i) & 1]));
+      const zero = calculate(bits);
+      const one = calculate({...bits, [name]: 1});
+      if (zero !== one) return {name, fictitious: false, bits, zero, one};
+    }
+    return {name, fictitious: true};
+  });
+}

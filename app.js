@@ -114,6 +114,7 @@ function traceGate(p, seq){
  $('hint').textContent=label(p)+' · '+expression+' = '+step.value+' · выделены входящие соединения';
 }
 function results(){
+ $('variables').replaceChildren();
  const table=$('table'),steps=$('steps');table.replaceChildren();steps.replaceChildren();$('signal').textContent='';
  $('practice').textContent=practice?'К просмотру':'Самопроверка';
  const ins=inputs(),bits=Object.fromEntries(ins.map(p=>[p.name,p.bit]));
@@ -125,6 +126,15 @@ function results(){
  $('compact').disabled=practice;
  let current;
  try{current=evaluate(bits)}catch(e){table.textContent=e.message;steps.textContent='Для разбора нужна собранная схема.';return}
+ const analysis=$('variables');analysis.replaceChildren();
+ for(const result of analyzeVariables(ins.map(p=>p.name), bits=>evaluate(bits).value)){
+  const line=document.createElement('p');
+  line.textContent=result.fictitious
+   ? result.name+' — фиктивная. При её переключении выход сохраняется во всех парах наборов.'
+   : result.name+' — существенная. При '+Object.entries(result.bits).map(([name,value])=>name+' = '+value).join(', ')+
+     ' выход '+result.zero+'; если изменить только '+result.name+' на 1, выход '+result.one+'.';
+  analysis.append(line);
+ }
  if(!practice||checked){
  $('signal').textContent='Выход '+current.value;
  for(const {p,operands,value} of current.steps){
